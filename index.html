@@ -59,7 +59,8 @@ button:focus-visible{outline:3px solid var(--gold);outline-offset:3px}
 <style>
 #panel{position:fixed;z-index:10;left:20px;top:20px;bottom:92px;width:min(430px,36vw);background:var(--glass);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border:1px solid var(--line);border-radius:26px;padding:22px 24px;overflow:auto;box-shadow:0 20px 60px rgba(10,5,40,.45);transition:opacity .5s,transform .6s cubic-bezier(.2,.8,.2,1);scrollbar-width:thin}
 #panel.off{opacity:0;transform:translateX(-30px);pointer-events:none}
-#pc{display:flex;flex-direction:column;gap:12px}
+#panel{display:flex;flex-direction:column}
+#pc{display:flex;flex-direction:column;gap:12px;flex:1;min-height:0}
 #pc.in>*{animation:rise .6s both}
 #pc.in>*:nth-child(2){animation-delay:.06s}#pc.in>*:nth-child(3){animation-delay:.12s}#pc.in>*:nth-child(4){animation-delay:.18s}#pc.in>*:nth-child(5){animation-delay:.24s}
 @keyframes rise{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
@@ -67,10 +68,10 @@ button:focus-visible{outline:3px solid var(--gold);outline-offset:3px}
 .chip{padding:4px 12px;border-radius:999px;background:var(--acc);color:#24124f;font-weight:700;font-size:14px}
 .pos{padding:4px 12px;border-radius:999px;border:1px solid var(--line);font-size:14px;color:var(--dim)}
 #pc h2{margin:0;font-size:clamp(30px,3.2vw,44px);line-height:1.05;font-weight:700}
-.ph{margin:0;position:relative;border-radius:16px;overflow:hidden;aspect-ratio:2/1;background:linear-gradient(135deg,rgba(255,255,255,.12),rgba(255,255,255,.03));border:1px solid var(--line)}
+.ph{margin:0;position:relative;border-radius:16px;overflow:hidden;flex:1 1 0;min-height:170px;max-height:380px;background:linear-gradient(135deg,rgba(255,255,255,.12),rgba(255,255,255,.03));border:1px solid var(--line)}
 .ph img{width:100%;height:100%;object-fit:cover;display:block}
 .ph figcaption{position:absolute;left:0;right:0;bottom:0;padding:22px 12px 7px;font-size:13px;line-height:1.3;background:linear-gradient(transparent,rgba(10,6,40,.85))}
-.ph figcaption a{color:var(--dim);font-size:13px}
+.ph figcaption small{display:block;color:var(--dim);font-size:13px}
 .ph .tag{position:absolute;top:8px;left:8px;padding:2px 9px;border-radius:99px;background:rgba(10,6,40,.7);font-size:13px;font-weight:600;color:var(--gold)}
 .ph.miss img{display:none}
 .ph.miss::before{content:"Real photo";position:absolute;inset:0;display:grid;place-items:center;color:var(--dim);font-weight:600}
@@ -104,13 +105,15 @@ button:focus-visible{outline:3px solid var(--gold);outline-offset:3px}
  #panel.off{transform:translateY(30px)}
  #pc{gap:8px}
  #pc h2{font-size:28px}
- .ph{aspect-ratio:auto;height:110px}
+ .ph{flex:none;min-height:0;height:min(150px,18vh)}
+ .rc span>span:last-child{display:none}
+ .rc button{padding:4px 8px}
  .kp li{font-size:16px}
  .why b{font-size:17px}
  .mm{grid-template-columns:repeat(3,26px);grid-template-rows:repeat(3,26px);gap:3px}
  .mm i{font-size:12px;border-radius:7px}
  .lines p{font-size:16px}.lines p:first-child{font-size:20px}
- .big button{min-height:52px;font-size:13px}
+ .big{display:none}
 }
 </style>
 <aside id="panel" class="off" aria-live="polite"><div id="pc"></div></aside>
@@ -131,10 +134,10 @@ button:focus-visible{outline:3px solid var(--gold);outline-offset:3px}
 .lab{pointer-events:auto;cursor:pointer;display:flex;align-items:center;gap:6px;padding:5px 12px 5px 5px;border-radius:999px;background:rgba(22,18,70,.85);border:2px solid var(--c);color:#fff;font-weight:600;font-size:15px;white-space:nowrap;opacity:0;transform:translateY(10px) scale(.8);transition:opacity .5s,transform .5s cubic-bezier(.2,1.4,.4,1);box-shadow:0 6px 20px rgba(0,0,0,.3)}
 .lab b{display:grid;place-items:center;width:24px;height:24px;border-radius:50%;background:var(--c);color:#24124f;font-size:13px}
 .lab.on{opacity:1;transform:none}
+.lab{position:relative}.lab.cc{top:-22px}.lab.sd{top:19px}
 .lab:not(.on){pointer-events:none}
-.lab.hero{font-size:20px;padding:7px 16px 7px 7px}
-.lab.hero b{width:30px;height:30px;font-size:16px}
-@media (max-width:820px),(orientation:portrait){.lab{font-size:12px;padding:3px 9px 3px 3px}.lab b{width:19px;height:19px;font-size:11px}.lab.hero{font-size:16px}}
+.lab.mini{padding:3px}.lab.mini span{display:none}
+@media (max-width:820px),(orientation:portrait){.lab{font-size:12px;padding:3px 9px 3px 3px}.lab b{width:19px;height:19px;font-size:11px}.lab.cc{top:-15px}.lab.sd{top:14px}}
 </style>
 <nav id="nav" aria-label="Slides">
   <button class="b" id="prev" aria-label="Previous slide">‹</button>
@@ -179,7 +182,6 @@ const Z=[
   ph:['USJ-4D_Cinema.jpg','4D cinema, Universal Studios Japan','Saku Takakusaki'],v:[-9,7,12],h:3,lh:10.5},
 ];
 const commons=f=>'https://commons.wikimedia.org/wiki/Special:FilePath/'+encodeURIComponent(f)+'?width=900';
-const page=f=>'https://commons.wikimedia.org/wiki/File:'+encodeURIComponent(f);
 const SL=[{m:'title'},{m:'intro'},...Z.map((z,i)=>({m:'zone',z:i})),{m:'recap'},{m:'end'}];
 const GRID=[5,4,3,6,7,2,8,0,1]; // mini-map order, top row first
 
@@ -483,9 +485,9 @@ Z.forEach((z,i)=>{
  const inner=new THREE.Group();g.add(inner);
  anims.push(B[z.k](inner));
  zg.push({g,inner,bounce:0});
- const d=document.createElement('div');d.className='lab';d.style.setProperty('--c',z.col);d.innerHTML=`<b>${i+1}</b>${z.name}`;
+ const w=document.createElement('div');const d=document.createElement('div');w.appendChild(d);d.className='lab '+(z.c===0?'cc':'sd');d.style.setProperty('--c',z.col);d.innerHTML=`<b>${i+1}</b><span>${z.name}</span>`;
  d.addEventListener('click',()=>go(i+2));
- const o=new CSS2DObject(d);o.position.set(0,z.lh,0);g.add(o);labs.push(d);
+ const o=new CSS2DObject(w);o.position.set(0,1.5,0);g.add(o);labs.push(d);
 });
 const hl=new THREE.Group();scene.add(hl);
 const hr=mesh(new THREE.TorusGeometry(6.6,.2,8,64).rotateX(Math.PI/2),E(0xffd166,2.4),0,.35,0,hl,false);
@@ -509,12 +511,13 @@ const portrait=()=>W()<820||H()>W();
 function shot(i){const s=SL[i];const f=portrait()?2:1;
  if(s.m==='title')return[V(46,30,58).multiplyScalar(portrait()?1.25:1),V(0,4,-4),true];
  if(s.m==='end')return[V(-26,20,18).multiplyScalar(portrait()?1.3:1).add(V(0,0,-S)),V(0,7,-S),true];
- if(s.m==='intro'||s.m==='recap')return[V(0,portrait()?150:86,portrait()?52:34),V(0,0,2),false];
+ if(s.m==='intro'||s.m==='recap'){const f=free(),vh=92*H()/Math.min(f.w,f.h),d=vh/(2*Math.tan(THREE.MathUtils.degToRad(22.5))),a=.22;return[V(0,d*Math.cos(a),2+d*Math.sin(a)),V(0,0,2),false]}
  const z=Z[s.z];const c=V(z.c*S,0,z.r*S);return[c.clone().add(V(...z.v).multiplyScalar(f)),c.clone().setY(z.h),false]}
 function flyTo(i,instant){const[p,t,o]=shot(i);cam.fp.copy(cam.base);cam.ft.copy(cam.tgt);cam.tp.copy(p);cam.tt.copy(t);cam.orbit=o;cam.t=instant||RM?1:0;if(cam.t>=1){cam.base.copy(p);cam.tgt.copy(t)}cam.arc=Math.min(14,cam.fp.distanceTo(p)*.12)}
 const ease=t=>t<.5?4*t*t*t:1-Math.pow(-2*t+2,3)/2;
 let ox=0,oy=0;
-function viewOffset(snap){const s=SL[cur],side=['intro','zone','recap'].includes(s.m)&&!hidePanel;let tx=0,ty=0;if(side){if(portrait())ty=Math.min($('#panel').offsetHeight,H()*.5)*.42;else tx=-($('#panel').offsetWidth+20)/2}const k=snap?1:.08;ox+=(tx-ox)*k;oy+=(ty-oy)*k;camera.setViewOffset(W(),H(),ox,oy,W(),H())}
+function free(){const pn=$('#panel'),s=SL[cur],side=['intro','zone','recap'].includes(s.m)&&!hidePanel;if(!side)return{w:W(),h:H()-90,tx:0,ty:0};if(portrait()){const ph=Math.min(pn.offsetHeight,H()*.5)+84;return{w:W()-20,h:H()-ph-20,tx:0,ty:(ph-10)/2}}const pw=pn.offsetWidth+40;return{w:W()-pw-30,h:H()-110,tx:-pw/2,ty:40}}
+function viewOffset(snap){const f=free(),tx=f.tx,ty=f.ty;const k=snap?1:.08;ox+=(tx-ox)*k;oy+=(ty-oy)*k;camera.setViewOffset(W(),H(),ox,oy,W(),H())}
 
 // ---------- slides UI ----------
 let cur=-1,hidePanel=false;const seen=new Set();
@@ -531,7 +534,7 @@ function panel(s){
  const z=Z[s.z];
  return `<div class="top"><span class="chip">Stop ${s.z+1} of 9</span><span class="pos">${z.pos}</span></div>
  <h2>${z.name}</h2>
- <figure class="ph"><img alt="Real-world photo: ${esc(z.ph[1])}" src="images/${z.k}.jpg" data-r="${esc(commons(z.ph[0]))}"><span class="tag">Real world</span><figcaption>${esc(z.ph[1])} · <a href="${esc(page(z.ph[0]))}" target="_blank" rel="noopener">Photo: ${esc(z.ph[2])} / Wikimedia Commons</a></figcaption></figure>
+ <figure class="ph"><img alt="Real-world photo: ${esc(z.ph[1])}" src="images/${z.k}.jpg" data-r="${esc(commons(z.ph[0]))}"><span class="tag">Real world</span><figcaption>${esc(z.ph[1])}<small>Photo: ${esc(z.ph[2])} · Wikimedia Commons</small></figcaption></figure>
  <div class="row">${mini(s.z)}<div class="why"><small>Why here?</small><b>${z.reason}</b></div></div>
  <ul class="kp">${z.kp.map(k=>`<li>${k}</li>`).join('')}</ul>`;
 }
@@ -548,11 +551,11 @@ function go(i,instant){
  if(show){const pc=$('#pc');pc.classList.remove('in');pc.innerHTML=panel(s);void pc.offsetWidth;pc.classList.add('in');pn.scrollTop=0;
   pc.querySelectorAll('[data-go]').forEach(b=>b.onclick=()=>go(+b.dataset.go));
   const img=pc.querySelector('.ph img');if(img)img.onerror=()=>{if(img.dataset.r){const r=img.dataset.r;img.dataset.r='';img.src=r}else img.closest('.ph').classList.add('miss')}}
- labs.forEach((l,k)=>{const on=s.m==='intro'||s.m==='recap'||(s.m==='zone'&&s.z===k);l.classList.toggle('on',on);l.classList.toggle('hero',s.m==='zone'&&s.z===k);l.style.transitionDelay=s.m==='intro'?`${GRID.indexOf(k)*.1+.6}s`:'0s'});
+ labs.forEach((l,k)=>{const on=s.m==='intro'||s.m==='recap';l.classList.toggle('on',on);l.classList.toggle('mini',s.m==='recap'&&portrait());l.style.transitionDelay=s.m==='intro'?`${GRID.indexOf(k)*.1+.6}s`:'0s'});
  hl.visible=s.m==='zone';if(hl.visible){hl.position.copy(zg[s.z].g.position);hr.material.color.set(Z[s.z].col);hr.material.emissive.set(Z[s.z].col);beam.material.uniforms.c.value.set(Z[s.z].col);beam.material.uniforms.o.value=0}
  con.visible=s.m==='zone'&&Z[s.z].k==='fantasy';
  if(s.m==='intro')GRID.forEach((k,j)=>setTimeout(()=>{if(SL[cur].m==='intro')zg[k].bounce=1},600+j*100));
- flyTo(i,instant);arriveAt=s.m==='zone'?clock.elapsedTime+(instant||RM?0:1.7):0;
+ flyTo(i,instant);if(instant)viewOffset(true);arriveAt=s.m==='zone'?clock.elapsedTime+(instant||RM?0:1.7):0;
  dots.querySelectorAll('button').forEach((b,k)=>b.classList.toggle('a',k===i));$('#cnt').textContent=`${i+1} / ${SL.length}`;
  $('#prev').disabled=i===0;$('#next').disabled=i===SL.length-1;
  try{history.replaceState(null,'','#slide-'+(i+1))}catch(e){}
@@ -567,7 +570,7 @@ addEventListener('keydown',e=>{
  else if(e.key==='f'||e.key==='F'){try{document.fullscreenElement?document.exitFullscreen():document.documentElement.requestFullscreen().catch(()=>{})}catch(x){}}});
 let tx0=null,ty0=null;addEventListener('touchstart',e=>{tx0=e.touches[0].clientX;ty0=e.touches[0].clientY},{passive:true});
 addEventListener('touchend',e=>{if(tx0===null)return;const dx=e.changedTouches[0].clientX-tx0,dy=e.changedTouches[0].clientY-ty0;tx0=null;if(e.target.closest('#panel,#nav'))return;if(Math.abs(dx)>50&&Math.abs(dx)>Math.abs(dy))go(cur+(dx<0?1:-1))});
-addEventListener('resize',()=>{renderer.setSize(W(),H());labelR.setSize(W(),H());camera.aspect=W()/H();camera.updateProjectionMatrix();flyTo(cur,true);viewOffset(true)});
+addEventListener('resize',()=>{renderer.setSize(W(),H());labelR.setSize(W(),H());camera.aspect=W()/H();camera.updateProjectionMatrix();labs.forEach(l=>l.classList.toggle('mini',SL[cur].m==='recap'&&portrait()));flyTo(cur,true);viewOffset(true)});
 
 // ---------- loop ----------
 const clock=new THREE.Clock();let nextFw=0;const tmp=V(),dir=V();
@@ -577,7 +580,7 @@ function frame(){
  if(cam.t<1){cam.t=Math.min(1,cam.t+dt/cam.dur);const e=ease(cam.t);cam.base.lerpVectors(cam.fp,cam.tp,e);cam.base.y+=Math.sin(Math.PI*e)*cam.arc;cam.tgt.lerpVectors(cam.ft,cam.tt,e)}
  else if(cam.orbit&&!RM){tmp.copy(cam.base).sub(cam.tgt).applyAxisAngle(V(0,1,0),dt*.06);cam.base.copy(cam.tgt).add(tmp)}
  camera.position.copy(cam.base);if(!RM&&!cam.orbit){camera.position.x+=Math.sin(t*.35)*.35;camera.position.y+=Math.sin(t*.5)*.25}
- camera.lookAt(cam.tgt);viewOffset();
+ camera.lookAt(cam.tgt);viewOffset();{const d=camera.position.distanceTo(cam.tgt);scene.fog.near=d+50;scene.fog.far=d+190}
  if(hl.visible){hr.scale.setScalar(1+Math.sin(t*3)*.03);const u=beam.material.uniforms.o;u.value=Math.min(1,u.value+dt*.8)}
  zg.forEach(z=>{if(z.bounce>0){z.bounce=Math.max(0,z.bounce-dt*1.6);z.inner.scale.setScalar(1+Math.sin(z.bounce*Math.PI)*.18)}});
  if(con.visible)sparks.forEach(p=>{const u=(t*.35+p.o)%1;p.s.position.set(p.to.x*u,1.2+Math.sin(u*Math.PI)*2.5,p.to.z*u);p.s.material.opacity=Math.sin(u*Math.PI)});
