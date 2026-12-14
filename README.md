@@ -46,7 +46,7 @@ To store the photos in the repo, run this once on your computer and commit the `
 |------|-------|--------|
 | Ticket Center | [Tokyo Disneyland Main Entrance](https://commons.wikimedia.org/wiki/File:Tokyo_Disneyland_Main_Entrance.jpg) | ARICA |
 | Food Court | [Main Street USA (28186987464)](https://commons.wikimedia.org/wiki/File:Main_Street_USA_(28186987464).jpg) | Theme Park Tourist |
-| Animal Kingdom | [Giraffe, Kilimanjaro Safaris](https://commons.wikimedia.org/wiki/File:Giraffe,_Kilimanjaro_Safaris.JPG) | BrokenSphere |
+| Animal Kingdom | [Tree of Life, Disney's Animal Kingdom](https://commons.wikimedia.org/wiki/File:Tree_of_Life,_Disney%27s_Animal_Kingdom.jpg) | Jedi94 |
 | Roller Coaster | [Big Thunder Mountain Railroad](https://commons.wikimedia.org/wiki/File:Big_Thunder_Mountain_Railroad.JPG) | SolarSurfer |
 | Cinderella Castle | [Cinderella Castle at Magic Kingdom](https://commons.wikimedia.org/wiki/File:Cinderella_Castle_at_Magic_Kingdom.jpg) | Jedi94 |
 | Mermaid World | [Tokyo DisneySea Mermaid Lagoon Exterior](https://commons.wikimedia.org/wiki/File:Tokyo_DisneySea_Mermaid_Lagoon_Exterior_Dec_2019.jpg) | Cabeza2000 |
